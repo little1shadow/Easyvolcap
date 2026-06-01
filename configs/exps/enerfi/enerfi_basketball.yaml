@@ -1,0 +1,34 @@
+# ENerFi on NHR basketball.
+# Dataset should be prepared at data/NHR/basketball_easymocap.
+configs:
+    - configs/base.yaml
+    - configs/models/enerfi.yaml
+    - configs/datasets/NHR/basketball.yaml
+    - configs/specs/mask.yaml
+
+dataloader_cfg:
+    dataset_cfg:
+        ratio: 0.5
+        view_sample: [0, 72, 1]
+    batch_sampler_cfg:
+        batch_size: 1
+
+val_dataloader_cfg:
+    dataset_cfg:
+        ratio: 0.5
+        n_srcs_list: [4]
+        n_srcs_prob: [1.0]
+        append_gt_prob: 0.
+        supply_decoded: False
+        encode_ext: .jpg
+    batch_sampler_cfg:
+        n_srcs_list: [4]
+        n_srcs_prob: [1.0]
+        batch_size: 1
+
+model_cfg:
+    sampler_cfg:
+        n_planes: [32, 8]
+
+# prettier-ignore
+exp_name: {{fileBasenameNoExtension}}
